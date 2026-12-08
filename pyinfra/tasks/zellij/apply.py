@@ -14,18 +14,18 @@ from pyinfra import host
 @dataclass
 class Zellij(Binary):
     gh_repo: ClassVar[str] = "zellij-org/zellij"
-    version: ClassVar[str] = "v0.46.0"
+    version: ClassVar[str] = "v0.46.1"
 
     @property
     def asset_map(self):
         return {
             "amd64": {
                 "name": "zellij-no-web-x86_64-unknown-linux-musl.tar.gz",
-                "sha256sum": "c79c76cf1c37ce015752e922381555d5fd6ed3d7cfc04c1688f39dce651f463c",
+                "sha256sum": "1d45bc1220ab1c5cc7b8279fa6bdb8f10c444085d943fa5711fcccf8b1bbbf6d",
             },
             "arm64": {
                 "name": "zellij-no-web-aarch64-unknown-linux-musl.tar.gz",
-                "sha256sum": "244d6e78d31ab03e36f9920873c0c106dceafb8c3aa31f57dd05bc9ff8615b99",
+                "sha256sum": "715e4f4eb0d3df9712f996a85e833aa49a5e6dee0ae6f8bc2c0a9f439111fecf",
             },
         }
 

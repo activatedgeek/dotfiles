@@ -35,18 +35,18 @@ class Difftastic(Binary):
 @dataclass
 class Omnidiff(Binary):
     gh_repo: ClassVar[str] = "ivankovic/omnidiff"
-    version: ClassVar[str] = "v0.5.0"
+    version: ClassVar[str] = "v0.7.0"
 
     @property
     def asset_map(self):
         return {
             "amd64": {
                 "name": "omnidiff-x86_64-unknown-linux-gnu.tar.gz",
-                "sha256sum": "232d55a2cc563fc5915d786f806a545575b95e3479fda89ce79d51f60a332fde",
+                "sha256sum": "1479c2841cfb08cc5e2b27a95fdd7cefd0ef6a588746a49a9de6102bd391bd2b",
             },
             "arm64": {
                 "name": "omnidiff-aarch64-unknown-linux-gnu.tar.gz",
-                "sha256sum": "91824fa472c2e5feaec7985a5c870b0d694002eb6df81babfe8001a2999f5c7a",
+                "sha256sum": "939d7e04038e23cdc8c3af051c8583143630237b72bbf71a19a62f5abd71acaa",
             },
         }
 

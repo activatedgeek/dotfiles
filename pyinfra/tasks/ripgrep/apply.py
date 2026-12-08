@@ -15,18 +15,18 @@ from pyinfra import host
 @dataclass
 class RipGrep(Binary):
     gh_repo: ClassVar[str] = "BurntSushi/ripgrep"
-    version: ClassVar[str] = "15.2.0"
+    version: ClassVar[str] = "16.0.0"
 
     @property
     def asset_map(self):
         return {
             "amd64": {
                 "name": f"ripgrep-{self.version}-x86_64-unknown-linux-musl.tar.gz",
-                "sha256sum": "e62198eb19b136b88c330af83647b5a962cb99b6b1f066758568f12de1974849",
+                "sha256sum": "a60f4ad2206cb0234c077d9789231fd8a0f9895ff2e2dbbb3d2c944dc14b2613",
             },
             "arm64": {
                 "name": f"ripgrep-{self.version}-aarch64-unknown-linux-gnu.tar.gz",
-                "sha256sum": "e36d0eb52e70696bdf1781392722e05a21bb91d3b7b762ef5ec20e5df2ec687b",
+                "sha256sum": "f27e3e91d65cb9c31bbc607444a9d315ad5657ac4f2794991832d5d1f9e8b2f7",
             },
         }
 

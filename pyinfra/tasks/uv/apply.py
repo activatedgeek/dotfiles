@@ -15,18 +15,18 @@ from pyinfra import host
 @dataclass
 class Uv(Binary):
     gh_repo: ClassVar[str] = "astral-sh/uv"
-    version: ClassVar[str] = "0.13.9"
+    version: ClassVar[str] = "0.13.13"
 
     @property
     def asset_map(self):
         return {
             "amd64": {
                 "name": "uv-x86_64-unknown-linux-gnu.tar.gz",
-                "sha256sum": "b73acdf73b96c3ac9e56d2fa933427b3ee6a901e3cce6ba1e3ecb3f91ca0d86a",
+                "sha256sum": "fda5e412160c585c039bea2c455e43e7d1897f9894a2a76e5f6530fd8be7f313",
             },
             "arm64": {
                 "name": "uv-aarch64-unknown-linux-gnu.tar.gz",
-                "sha256sum": "6109e47a75f2380d1cc90b00a6ee82b7b5792ddf66588625ec168545ae17512e",
+                "sha256sum": "546c03bdf8d2beea9ec9400f004123331670027fc278348983c82b25eafe1ce8",
             },
         }
 
@@ -38,11 +38,11 @@ class Uvx(Uv):
         return {
             "amd64": {
                 "name": "uv-x86_64-unknown-linux-gnu.tar.gz",
-                "sha256sum": "d5fbc16089c2c31c076b2d61b4f1f455cdebcdef16f5306d4852ef2ce6e117bc",
+                "sha256sum": "8899afde6db837525c3f293ec121ba249cf9728732026f29310ff93978ba32f5",
             },
             "arm64": {
                 "name": "uv-aarch64-unknown-linux-gnu.tar.gz",
-                "sha256sum": "245375dd57d266a7f0f39b3de55026fec81ce267f916541819d668171a75a0a3",
+                "sha256sum": "6fe4c17e2b97b0c50caf23e4377cf117ce3e322167d20695bc0d8ad886034308",
             },
         }
 

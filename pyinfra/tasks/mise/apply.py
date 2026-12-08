@@ -13,18 +13,18 @@ from pyinfra import host
 @dataclass
 class Mise(Binary):
     gh_repo: ClassVar[str] = "jdx/mise"
-    version: ClassVar[str] = "v2026.11.9"
+    version: ClassVar[str] = "v2026.12.5"
 
     @property
     def asset_map(self):
         return {
             "amd64": {
                 "name": f"mise-{self.version}-linux-x64",
-                "sha256sum": "f13f3e5ec88807e0161669b3aa07a91d84478cdf1e95b5b92b63f85a25d42395",
+                "sha256sum": "144e9d71401f86e975375a1b466e8ee419f2e0c3f7a5d5d217e436545e1cc624",
             },
             "arm64": {
                 "name": f"mise-{self.version}-linux-arm64",
-                "sha256sum": "b8dd05af6447cee933928664982a8cb2fa646e6951cfc8539db23ce2554a7b04",
+                "sha256sum": "6a229559d0f862ab0d336bea6878fe969b4833c3ee334506fb1c9b20c65365c6",
             },
         }
 

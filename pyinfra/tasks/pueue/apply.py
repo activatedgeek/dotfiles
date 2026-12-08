@@ -14,18 +14,18 @@ from pyinfra import host
 @dataclass
 class Pueue(Binary):
     gh_repo: ClassVar[str] = "Nukesor/pueue"
-    version: ClassVar[str] = "v4.0.4"
+    version: ClassVar[str] = "v4.0.5"
 
     @property
     def asset_map(self):
         return {
             "amd64": {
                 "name": "pueue-x86_64-unknown-linux-musl",
-                "sha256sum": "c1b10d7e4e62211075ddd0e1dc3e8cbfc5a43d662cb3be7402a28504e23fcb51",
+                "sha256sum": "5bf543b1861a5e5f449e38a5c6902cbcef473dca4d510023c22ec707b7c9307f",
             },
             "arm64": {
                 "name": "pueue-aarch64-unknown-linux-musl",
-                "sha256sum": "759bf5100a51024997111c6913aaf3330a0cdfd893ff552dcf429ae9b5e01e09",
+                "sha256sum": "745a34f73719636dbb2b37b44e08c47f011dc46c13e49b84646abf3b88c7d3f5",
             },
         }
 
@@ -37,11 +37,11 @@ class Pueued(Pueue):
         return {
             "amd64": {
                 "name": "pueued-x86_64-unknown-linux-musl",
-                "sha256sum": "5afeff6adbafb909e8d54e2caff158e6966c2adffa2c09e60fd631cc51b60390",
+                "sha256sum": "de73266add8b61d622bd011a078929a2a788609b7e8511fb07e9162e6977ad7e",
             },
             "arm64": {
                 "name": "pueued-aarch64-unknown-linux-musl",
-                "sha256sum": "332c5ef74270b64aeaf04894c8c04826f3422eb7d50dbd1a8e0706d74a42f653",
+                "sha256sum": "0b93fbd026d8df88010189e4f2d7d300a4f16354a6e4f9b2a81ec4bd072f6797",
             },
         }
 
