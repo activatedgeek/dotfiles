@@ -83,9 +83,27 @@ inventory.hosts = [
         ),
     ),
     Inventory.Host(
-        name="dfw",
+        name="aws-pdx",
+        vars=dict(
+            ssh_hostname="aws-pdx-slurm-1-dc-02.nvidia.com",
+            ssh_aliases=["pdx"],
+            store_home="/lustre/fsw/portfolios/nemotron/users/${USER}",
+            sbatch_account="nemotron_reason_math",
+            sbatch_gpus_per_node=8,
+            sbatch_partitions=dict(
+                gpu=dict(partition="batch", time="04:00:00"),
+                gpu_interactive=dict(partition="batch", qos="interactive", time="04:00:00"),
+                cpu=dict(partition="cpu", time="04:00:00"),
+                cpu_interactive=dict(partition="cpu", qos="cpu-interactive", time="1-00:00:00"),
+            ),
+            enroot_mounts=["/lustre/fsw"],
+        ),
+    ),
+    Inventory.Host(
+        name="cw-dfw",
         vars=dict(
             ssh_hostname="cw-dfw-cs-001-dc-03.cw-dfw-cs-001.hpc.nvidia.com",
+            ssh_aliases=["dfw"],
             store_home="/lustre/fsw/portfolios/nemotron/users/${USER}",
             sbatch_account="nemotron_reason_math",
             sbatch_gpus_per_node=8,
@@ -131,41 +149,6 @@ inventory.hosts = [
         ),
     ),
     Inventory.Host(
-        name="hsg",
-        vars=dict(
-            ssh_hostname="oci-hsg-cs-001-dc-03.nvidia.com",
-            ssh_code_hostname="oci-hsg-cs-001-vscode-02.nvidia.com",
-            store_home="/lustre/fsw/portfolios/nemotron/users/${USER}",
-            sbatch_account="nemotron_reason_math",
-            sbatch_gpus_per_node=4,
-            sbatch_partitions=dict(
-                gpu=dict(partition="batch", time="04:00:00", overrides=dict(gpus_per_node=4)),
-                gpu_interactive=dict(
-                    partition="batch", qos="interactive", time="04:00:00", overrides=dict(gpus_per_node=4)
-                ),
-                cpu=dict(partition="cpu", time="04:00:00"),
-                cpu_interactive=dict(partition="cpu", qos="cpu-short", time="02:00:00"),
-            ),
-            enroot_mounts=["/lustre/fsw", "/lustre/fs1"],
-        ),
-    ),
-    Inventory.Host(
-        name="iad",
-        vars=dict(
-            ssh_hostname="draco-oci-dc-03.draco-oci-iad.nvidia.com",
-            store_home="/lustre/fsw/portfolios/llmservice/users/${USER}",
-            sbatch_account="nemotron_reason_math",
-            sbatch_gpus_per_node=8,
-            sbatch_partitions=dict(
-                gpu=dict(partition="batch_block1,batch_block3,batch_block4", time="04:00:00"),
-                gpu_interactive=dict(partition="interactive", time="04:00:00"),
-                cpu=dict(partition="cpu", time="04:00:00"),
-                cpu_interactive=dict(partition="cpu_interactive", time="1-00:00:00"),
-            ),
-            enroot_mounts=["/lustre/fsw"],
-        ),
-    ),
-    Inventory.Host(
         name="nsc-lhr",
         vars=dict(
             ssh_hostname="nsc-lhr-slurm-1-dc-02.nvidia.com",
@@ -186,9 +169,64 @@ inventory.hosts = [
         ),
     ),
     Inventory.Host(
-        name="nrt",
+        name="nsc-svg",
+        vars=dict(
+            ssh_hostname="nsc-svg-slurm-1-dc-02.nvidia.com",
+            ssh_aliases=["svg"],
+            store_home="/scratch/fsw/portfolios/nemotron/users/${USER}",
+            sbatch_account="nemotron_reason_math",
+            sbatch_gpus_per_node=8,
+            sbatch_partitions=dict(
+                gpu=dict(partition="batch", time="04:00:00"),
+                gpu_interactive=dict(partition="batch", qos="interactive", time="04:00:00"),
+                cpu=dict(partition="cpu", time="7-00:00:00"),
+                cpu_interactive=dict(partition="cpu", qos="cpu-interactive", time="1-00:00:00"),
+            ),
+            enroot_mounts=["/lustre/fsw", "/scratch/fsw"],
+        ),
+    ),
+    Inventory.Host(
+        name="oci-hsg",
+        vars=dict(
+            ssh_hostname="oci-hsg-cs-001-dc-03.nvidia.com",
+            ssh_aliases=["hsg"],
+            ssh_code_hostname="oci-hsg-cs-001-vscode-02.nvidia.com",
+            store_home="/lustre/fsw/portfolios/nemotron/users/${USER}",
+            sbatch_account="nemotron_reason_math",
+            sbatch_gpus_per_node=4,
+            sbatch_partitions=dict(
+                gpu=dict(partition="batch", time="04:00:00", overrides=dict(gpus_per_node=4)),
+                gpu_interactive=dict(
+                    partition="batch", qos="interactive", time="04:00:00", overrides=dict(gpus_per_node=4)
+                ),
+                cpu=dict(partition="cpu", time="04:00:00"),
+                cpu_interactive=dict(partition="cpu", qos="cpu-short", time="02:00:00"),
+            ),
+            enroot_mounts=["/lustre/fsw", "/lustre/fs1"],
+        ),
+    ),
+    Inventory.Host(
+        name="oci-iad",
+        vars=dict(
+            ssh_hostname="oci-iad-slurm-1-dc-03.nvidia.com",
+            ssh_aliases=["iad"],
+            store_home="/lustre/fsw/portfolios/llmservice/users/${USER}",
+            sbatch_account="nemotron_reason_math",
+            sbatch_gpus_per_node=8,
+            sbatch_partitions=dict(
+                gpu=dict(partition="batch", time="04:00:00"),
+                gpu_interactive=dict(partition="batch", qos="interactive", time="04:00:00"),
+                cpu=dict(partition="cpu", time="04:00:00"),
+                cpu_interactive=dict(partition="cpu", qos="cpu-interactive", time="1-00:00:00"),
+            ),
+            enroot_mounts=["/lustre/fsw"],
+        ),
+    ),
+    Inventory.Host(
+        name="oci-nrt",
         vars=dict(
             ssh_hostname="oci-nrt-cs-001-dc-03.nvidia.com",
+            ssh_aliases=["nrt"],
             store_home="/lustre/fsw/portfolios/nemotron/users/${USER}",
             sbatch_account="nemotron_reason_math",
             sbatch_gpus_per_node=8,
@@ -202,9 +240,10 @@ inventory.hosts = [
         ),
     ),
     Inventory.Host(
-        name="ord",
+        name="oci-ord",
         vars=dict(
             ssh_hostname="cs-oci-ord-dc-03.nvidia.com",
+            ssh_aliases=["ord"],
             store_home="/lustre/fsw/portfolios/llmservice/users/${USER}",
             sbatch_account="nemotron_reason_math",
             sbatch_gpus_per_node=8,
@@ -217,28 +256,24 @@ inventory.hosts = [
             enroot_mounts=["/lustre/fsw"],
         ),
     ),
-    Inventory.Host(
-        name="svg",
-        vars=dict(
-            ssh_hostname="nsc-svg-slurm-1-dc-02.nvidia.com",
-            store_home="/scratch/fsw/portfolios/nemotron/users/${USER}",
-            sbatch_account="nemotron_reason_math",
-            sbatch_gpus_per_node=8,
-            sbatch_partitions=dict(
-                gpu=dict(partition="batch", time="04:00:00"),
-                gpu_interactive=dict(partition="batch", qos="interactive", time="04:00:00"),
-                cpu=dict(partition="cpu", time="7-00:00:00"),
-                cpu_interactive=dict(partition="cpu", qos="cpu-interactive", time="1-00:00:00"),
-            ),
-            enroot_mounts=["/lustre/fsw", "/scratch/fsw"],
-        ),
-    ),
 ]
 
 desktop_group = Inventory.Group(name="desktop", hosts={"desk"})
 slurm_group = Inventory.Group(
     name="slurm",
-    hosts={"aws-cmh", "dfw", "eos", "hsg", "iad", "nb-hel", "nsc-lhr", "nrt", "ord", "svg"},
+    hosts={
+        "aws-cmh",
+        "aws-pdx",
+        "cw-dfw",
+        "eos",
+        "nb-hel",
+        "nsc-lhr",
+        "nsc-svg",
+        "oci-hsg",
+        "oci-iad",
+        "oci-nrt",
+        "oci-ord",
+    },
 )
 
 inventory.groups = [
