@@ -20,7 +20,7 @@ def apply_macos(teardown=False):
     )
 
 
-@deploy("Amp")
+@deploy("Ampcode")
 def apply():
     teardown = host.data.get("teardown", False)
     kernel = host.get_fact(server_facts.Kernel)

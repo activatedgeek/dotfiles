@@ -35,3 +35,7 @@ def apply():
     if kernel == "Darwin":
         apply_macos(teardown=teardown)
         apply_config(teardown=teardown)
+
+
+def pre_check():
+    return False
