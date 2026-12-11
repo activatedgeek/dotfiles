@@ -14,18 +14,18 @@ from pyinfra import host
 @dataclass
 class OpenCode(Binary):
     gh_repo: ClassVar[str] = "anomalyco/opencode"
-    version: ClassVar[str] = "v2.4.6"
+    version: ClassVar[str] = "v2.5.1"
 
     @property
     def asset_map(self):
         return {
             "amd64": {
                 "name": "opencode-linux-x64-musl.tar.gz",
-                "sha256sum": "f95c0517cb3efdde283dc25bfc8b1df2acd1bde99fc6f26e66e231fbd0619279",
+                "sha256sum": "4e77633e05b47a658ed288f84cdbc3d7ee42e6fd5a4069321d00837802be6f9b",
             },
             "arm64": {
                 "name": "opencode-linux-arm64-musl.tar.gz",
-                "sha256sum": "eba88cd0ad9a9ef3064538972f8fe581f3ddfb979233c37a698df57bd06a15c9",
+                "sha256sum": "750ab6d1e3b4dd9f1abe2bcd821fd45c972df17330779ec533cb04d9cbbd082f",
             },
         }
 
@@ -49,17 +49,16 @@ def apply_macos(teardown=False):
 def apply_linux(arch, teardown=False):
     remote_home = host.get_fact(server_facts.Home)
 
-    ## Temporarily disable until 2.0 releases on Github.
-    # binary = OpenCode(arch)
+    binary = OpenCode(arch)
 
-    # myfiles.download(
-    #     name=f"{'Uni' if teardown else 'I'}nstall",
-    #     src=binary.src,
-    #     dest=f"{remote_home}/.local/bin/opencode",
-    #     sha256sum=binary.sha256sum,
-    #     mode=755,
-    #     present=not teardown,
-    # )
+    myfiles.download(
+        name=f"{'Uni' if teardown else 'I'}nstall",
+        src=binary.src,
+        dest=f"{remote_home}/.local/bin/opencode",
+        sha256sum=binary.sha256sum,
+        mode=755,
+        present=not teardown,
+    )
 
     files.directory(
         name="systemd User Units",
