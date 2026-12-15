@@ -32,25 +32,6 @@ class Difftastic(Binary):
         }
 
 
-@dataclass
-class Omnidiff(Binary):
-    gh_repo: ClassVar[str] = "ivankovic/omnidiff"
-    version: ClassVar[str] = "v0.7.0"
-
-    @property
-    def asset_map(self):
-        return {
-            "amd64": {
-                "name": "omnidiff-x86_64-unknown-linux-gnu.tar.gz",
-                "sha256sum": "1479c2841cfb08cc5e2b27a95fdd7cefd0ef6a588746a49a9de6102bd391bd2b",
-            },
-            "arm64": {
-                "name": "omnidiff-aarch64-unknown-linux-gnu.tar.gz",
-                "sha256sum": "939d7e04038e23cdc8c3af051c8583143630237b72bbf71a19a62f5abd71acaa",
-            },
-        }
-
-
 @deploy("MacOS")
 def apply_macos(teardown=False):
     brew.packages(
@@ -59,7 +40,6 @@ def apply_macos(teardown=False):
             "git",
             "git-lfs",
             "difftastic",
-            "ivankovic/omnidiff/omnidiff",
         ],
         present=not teardown,
     )
@@ -79,24 +59,9 @@ def apply_difft(arch, teardown=False):
     )
 
 
-@deploy("omnidiff")
-def apply_omnidiff(arch, teardown=False):
-    binary = Omnidiff(arch)
-
-    myfiles.download(
-        name=f"{'Uni' if teardown else 'I'}nstall",
-        src=binary.src,
-        dest=f"{host.get_fact(server_facts.Home)}/.local/bin/omnidiff",
-        sha256sum=binary.sha256sum,
-        mode=755,
-        present=not teardown,
-    )
-
-
 @deploy("Linux")
 def apply_linux(arch, teardown=False):
     apply_difft(arch, teardown=teardown)
-    apply_omnidiff(arch, teardown=teardown)
 
 
 @deploy("Config")
