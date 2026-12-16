@@ -65,11 +65,13 @@ class Inventory:
                     raise ValueError(f"Unknown host {host_name!r} in group {group.name!r}")
             self._groups[group.name] = group
 
-    def resolve(self) -> dict[str, tuple[list[Any], dict[str, Any]]]:
-        hosts = deepcopy(self._hosts)
+    def resolve(self, skip_hosts: list[str] | set[str] | None = None) -> dict[str, tuple[list[Any], dict[str, Any]]]:
+        """Resolve inventory data, excluding skipped host names from all groups."""
+        skip_hosts = set(skip_hosts or ())
+        hosts = deepcopy({name: host for name, host in self._hosts.items() if name not in skip_hosts})
 
         for group in self.groups:
-            for host_name in group.hosts:
+            for host_name in group.hosts & hosts.keys():
                 host = hosts[host_name]
                 host.vars = {
                     **host.vars,
@@ -89,5 +91,5 @@ class Inventory:
             )
         }
         for group in self.groups:
-            resolved[group.name] = list(group.hosts)
+            resolved[group.name] = [name for name in group.hosts if name in hosts]
         return resolved
