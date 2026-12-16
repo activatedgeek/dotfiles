@@ -61,6 +61,7 @@ inventory.hosts = [
     #   sacctmgr show qos format=Name%16,MaxWall,MinTRES,MaxTRES,MaxJobsPU,MaxSubmitPU,MaxTRESPU
     #   ```
     Inventory.Host(
+        ## NOTE: Shares fs with aws-cmh-2.
         name="aws-cmh",
         vars=dict(
             ssh_hostname="aws-cmh-slurm-1-dc-03.nvidia.com",
@@ -78,8 +79,6 @@ inventory.hosts = [
                 cpu_interactive=dict(partition="cpu", qos="cpu-interactive", time="1-00:00:00"),
             ),
             enroot_mounts=["/lustre/fsw"],
-            ## NOTE: Shares fs with aws-cmh-2.
-            # skip_host=True,
         ),
     ),
     Inventory.Host(
@@ -128,24 +127,6 @@ inventory.hosts = [
                 gpu_interactive=dict(partition="interactive", time="04:00:00", overrides=dict(gpus_per_node=-1)),
             ),
             enroot_mounts=["/lustre/fsw"],
-        ),
-    ),
-    Inventory.Host(
-        name="nb-hel",
-        vars=dict(
-            ssh_hostname="nb-hel-cs-001-dc-02.nvidia.com",
-            ssh_aliases=["hel"],
-            ssh_code_hostname="nb-hel-cs-001-vscode-02.nvidia.com",
-            store_home="/lustre/fsw/portfolios/nemotron/users/${USER}",
-            sbatch_account="nemotron_reason_math",
-            sbatch_gpus_per_node=4,
-            sbatch_partitions=dict(
-                gpu=dict(partition="batch", time="04:00:00"),
-                gpu_interactive=dict(partition="interactive", qos="interactive", time="04:00:00"),
-                cpu=dict(partition="cpu", time="04:00:00"),
-                cpu_interactive=dict(partition="cpu_interactive", time="02:00:00"),
-            ),
-            enroot_mounts=["/lustre/fsw", "/scratch/fsw"],
         ),
     ),
     Inventory.Host(
@@ -266,7 +247,6 @@ slurm_group = Inventory.Group(
         "aws-pdx",
         "cw-dfw",
         "eos",
-        "nb-hel",
         "nsc-lhr",
         "nsc-svg",
         "oci-hsg",
@@ -289,4 +269,4 @@ inventory.groups = [
     ),
 ]
 
-globals().update(inventory.resolve())
+globals().update(inventory.resolve(skip_hosts={"aws-pdx", "nsc-svg", "oci-hsg", "oci-iad", "oci-nrt", "oci-ord"}))
