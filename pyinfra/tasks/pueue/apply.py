@@ -41,7 +41,7 @@ class Pueued(Pueue):
             },
             "arm64": {
                 "name": "pueued-aarch64-unknown-linux-musl",
-                "sha256sum": "0b93fbd026d8df88010189e4f2d7d300a4f16354a6e4f9b2a81ec4bd072f6797",
+                "sha256sum": "0b93fbd026d8df88010189e4e2f7d300a4f16354a6e4f9b2a81ec4bd072f6797",
             },
         }
 

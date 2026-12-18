@@ -68,7 +68,7 @@ inventory.hosts = [
             ssh_code_hostname="aws-cmh-slurm-1-vscode-02.nvidia.com",
             ssh_aliases=["cmh"],
             store_home="/lustre/fsw/portfolios/nemotron/users/${USER}",
-            sbatch_account="nemotron_reason_math",
+            sbatch_account="nemotron_reason_science",
             sbatch_gpus_per_node=4,
             sbatch_partitions=dict(
                 gpu=dict(partition="batch", time="04:00:00", overrides=dict(gpus_per_node=4)),
@@ -87,7 +87,7 @@ inventory.hosts = [
             ssh_hostname="aws-pdx-slurm-1-dc-02.nvidia.com",
             ssh_aliases=["pdx"],
             store_home="/lustre/fsw/portfolios/nemotron/users/${USER}",
-            sbatch_account="nemotron_reason_math",
+            sbatch_account="nemotron_reason_science",
             sbatch_gpus_per_node=8,
             sbatch_partitions=dict(
                 gpu=dict(partition="batch", time="04:00:00"),
@@ -104,7 +104,7 @@ inventory.hosts = [
             ssh_hostname="cw-dfw-cs-001-dc-03.cw-dfw-cs-001.hpc.nvidia.com",
             ssh_aliases=["dfw"],
             store_home="/lustre/fsw/portfolios/nemotron/users/${USER}",
-            sbatch_account="nemotron_reason_math",
+            sbatch_account="nemotron_reason_science",
             sbatch_gpus_per_node=8,
             sbatch_partitions=dict(
                 gpu=dict(partition="batch", time="04:00:00"),
@@ -120,7 +120,7 @@ inventory.hosts = [
         vars=dict(
             ssh_hostname="login-eos.nvidia.com",
             store_home="/lustre/fsw/nemotron_reason_science/users/${USER}",
-            sbatch_account="nemotron_reason_math",
+            sbatch_account="nemotron_reason_science",
             sbatch_gpus_per_node=8,
             sbatch_partitions=dict(
                 gpu=dict(partition="batch", time="04:00:00", overrides=dict(gpus_per_node=-1)),
@@ -136,7 +136,7 @@ inventory.hosts = [
             ssh_aliases=["lhr"],
             ssh_code_hostname="nsc-lhr-slurm-1-vscode-02.nvidia.com",
             store_home="/scratch/fsw/portfolios/nemotron/users/${USER}",
-            sbatch_account="nemotron_reason_math",
+            sbatch_account="nemotron_reason_science",
             sbatch_gpus_per_node=4,
             sbatch_partitions=dict(
                 gpu=dict(partition="batch", time="04:00:00", overrides=dict(gpus_per_node=4)),
@@ -155,7 +155,7 @@ inventory.hosts = [
             ssh_hostname="nsc-svg-slurm-1-dc-02.nvidia.com",
             ssh_aliases=["svg"],
             store_home="/scratch/fsw/portfolios/nemotron/users/${USER}",
-            sbatch_account="nemotron_reason_math",
+            sbatch_account="nemotron_reason_science",
             sbatch_gpus_per_node=8,
             sbatch_partitions=dict(
                 gpu=dict(partition="batch", time="04:00:00"),
@@ -173,7 +173,7 @@ inventory.hosts = [
             ssh_aliases=["hsg"],
             ssh_code_hostname="oci-hsg-cs-001-vscode-02.nvidia.com",
             store_home="/lustre/fsw/portfolios/nemotron/users/${USER}",
-            sbatch_account="nemotron_reason_math",
+            sbatch_account="nemotron_reason_science",
             sbatch_gpus_per_node=4,
             sbatch_partitions=dict(
                 gpu=dict(partition="batch", time="04:00:00", overrides=dict(gpus_per_node=4)),
@@ -192,7 +192,7 @@ inventory.hosts = [
             ssh_hostname="oci-iad-slurm-1-dc-03.nvidia.com",
             ssh_aliases=["iad"],
             store_home="/lustre/fsw/portfolios/llmservice/users/${USER}",
-            sbatch_account="nemotron_reason_math",
+            sbatch_account="nemotron_reason_science",
             sbatch_gpus_per_node=8,
             sbatch_partitions=dict(
                 gpu=dict(partition="batch", time="04:00:00"),
@@ -209,7 +209,7 @@ inventory.hosts = [
             ssh_hostname="oci-nrt-cs-001-dc-03.nvidia.com",
             ssh_aliases=["nrt"],
             store_home="/lustre/fsw/portfolios/nemotron/users/${USER}",
-            sbatch_account="nemotron_reason_math",
+            sbatch_account="nemotron_reason_science",
             sbatch_gpus_per_node=8,
             sbatch_partitions=dict(
                 gpu=dict(partition="batch_block1", time="04:00:00"),
@@ -226,7 +226,7 @@ inventory.hosts = [
             ssh_hostname="cs-oci-ord-dc-03.nvidia.com",
             ssh_aliases=["ord"],
             store_home="/lustre/fsw/portfolios/llmservice/users/${USER}",
-            sbatch_account="nemotron_reason_math",
+            sbatch_account="nemotron_reason_science",
             sbatch_gpus_per_node=8,
             sbatch_partitions=dict(
                 gpu=dict(partition="polar,polar3,polar4", time="04:00:00"),
