@@ -9,7 +9,7 @@
     <array>
         <string>/bin/bash</string>
         <string>-c</string>
-        <string>set -eu; source_dir={{ source_dir | e }}; backup_path={{ backup_path | e }}; temp_path="$(/usr/bin/mktemp "${backup_path}.XXXXXX")"; trap '/bin/rm -f "$temp_path"' EXIT; /usr/bin/tar -czf "$temp_path" -C "$source_dir" .; /bin/mv -f "$temp_path" "$backup_path"</string>
+        <string>set -eu; source_dir={{ source_dir | e }}; backup_path={{ backup_path | e }}; temp_path="$(/usr/bin/mktemp "${backup_path}.XXXXXX")"; trap '/bin/rm -f "$temp_path"' EXIT; /usr/bin/tar -czf "$temp_path" --exclude=.git -C "$source_dir" .; /bin/mv -f "$temp_path" "$backup_path"</string>
     </array>
 
     <key>StartCalendarInterval</key>
