@@ -130,6 +130,24 @@ inventory.hosts = [
         ),
     ),
     Inventory.Host(
+        name="nb-hel",
+        vars=dict(
+            ssh_hostname="nb-hel-cs-001-dc-02.nvidia.com",
+            ssh_aliases=["hel"],
+            ssh_code_hostname="nb-hel-cs-001-vscode-02.nvidia.com",
+            store_home="/lustre/fsw/portfolios/nemotron/users/${USER}",
+            sbatch_account="nemotron_reason_science",
+            sbatch_gpus_per_node=4,
+            sbatch_partitions=dict(
+                gpu=dict(partition="batch", time="04:00:00"),
+                gpu_interactive=dict(partition="interactive", qos="interactive", time="04:00:00"),
+                cpu=dict(partition="cpu", time="04:00:00"),
+                cpu_interactive=dict(partition="cpu_interactive", time="02:00:00"),
+            ),
+            enroot_mounts=["/lustre/fsw", "/scratch/fsw"],
+        ),
+    ),
+    Inventory.Host(
         name="nsc-lhr",
         vars=dict(
             ssh_hostname="nsc-lhr-slurm-1-dc-02.nvidia.com",
@@ -247,6 +265,7 @@ slurm_group = Inventory.Group(
         "aws-pdx",
         "cw-dfw",
         "eos",
+        "nb-hel",
         "nsc-lhr",
         "nsc-svg",
         "oci-hsg",
