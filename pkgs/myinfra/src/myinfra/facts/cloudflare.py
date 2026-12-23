@@ -29,20 +29,27 @@ class DNSRecord(FactBase):
             api_key=host.data.cloudflare_global_api_key,
         )
 
+        if zone_name:
+            if record == "@":
+                record = zone_name
+            elif record != zone_name and not record.endswith(f".{zone_name}"):
+                record = f"{record}.{zone_name}"
+            filters = dict(match="all", name={"exact": record})
+        else:
+            filters = dict(match="any", name=record, content=value)
+
         results = client.dns.records.list(
-            match="any",
             type=type,
             zone_id=zone_id,
-            name=record,
-            content=value,
+            **filters,
         ).result
 
         results = [
             r
             for r in results
             if (r.type == type)
-            and (r.name == zone_name if record == "@" else r.name.startswith(record))
-            and (r.content == value)
+            and (r.name == record if zone_name else r.name.startswith(record))
+            and (r.content == value or (type == "TXT" and r.content == f'"{value}"'))
         ]
 
         if len(results) == 1:
