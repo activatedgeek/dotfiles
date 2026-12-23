@@ -14,18 +14,18 @@ from pyinfra import host
 @dataclass
 class Starship(Binary):
     gh_repo: ClassVar[str] = "starship/starship"
-    version: ClassVar[str] = "v1.28.0"
+    version: ClassVar[str] = "v1.28.1"
 
     @property
     def asset_map(self):
         return {
             "amd64": {
                 "name": "starship-x86_64-unknown-linux-musl.tar.gz",
-                "sha256sum": "45a1c2f13678244c592d39d8b0207230f1336333dabada278c33a31bbf2246de",
+                "sha256sum": "dab29e334b892262619721c3b954fceaa890d2c4ddcca34bc526f5e03d34a8f8",
             },
             "arm64": {
                 "name": "starship-aarch64-unknown-linux-musl.tar.gz",
-                "sha256sum": "ab98585106a5480dfd9b44daff3f6d064bb2dbc6fd266a287d87d079912fb372",
+                "sha256sum": "d038d2cdd3f4fa273d90a5eb9d14b94ac691da82fd6aadf90db11c3473810d30",
             },
         }
 

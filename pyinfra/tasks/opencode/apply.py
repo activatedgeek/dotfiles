@@ -14,18 +14,18 @@ from pyinfra import host
 @dataclass
 class OpenCode(Binary):
     gh_repo: ClassVar[str] = "anomalyco/opencode"
-    version: ClassVar[str] = "v2.5.1"
+    version: ClassVar[str] = "v2.6.7"
 
     @property
     def asset_map(self):
         return {
             "amd64": {
                 "name": "opencode-linux-x64-musl.tar.gz",
-                "sha256sum": "4e77633e05b47a658ed288f84cdbc3d7ee42e6fd5a4069321d00837802be6f9b",
+                "sha256sum": "40f4e5e71c638291bc07726e48a8c38e175759806e4de9d74795a90cba21081e",
             },
             "arm64": {
                 "name": "opencode-linux-arm64-musl.tar.gz",
-                "sha256sum": "750ab6d1e3b4dd9f1abe2bcd821fd45c972df17330779ec533cb04d9cbbd082f",
+                "sha256sum": "af09e30b023f3032f955f6d49ab0c570d6642b45d1616898756532fd65c61a2d",
             },
         }
 

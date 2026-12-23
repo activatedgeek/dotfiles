@@ -14,18 +14,18 @@ from pyinfra import host
 @dataclass
 class Micromamba(Binary):
     gh_repo: ClassVar[str] = "mamba-org/micromamba-releases"
-    version: ClassVar[str] = "2.10.0-0"
+    version: ClassVar[str] = "2.10.0-1"
 
     @property
     def asset_map(self):
         return {
             "amd64": {
                 "name": "micromamba-linux-64",
-                "sha256sum": "701f39c06f8e6a670a0e186c8479b9e5c0502a2f0cda6cef65d83bdd2875e8bd",
+                "sha256sum": "73ffc9f5294c552c6abf3c647a014e3076a19e6dccd01286302e923a1cba9d1d",
             },
             "arm64": {
                 "name": "micromamba-linux-aarch64",
-                "sha256sum": "3bb56786e21b9b24024f599fe9185b4a59dc3f9f59937a42311ee583adbbb23c",
+                "sha256sum": "5f052d6b83c48b49cadd4a1819600835e8d9d33052879a9b68c9880de90e4b07",
             },
         }
 
